@@ -106,7 +106,7 @@ export const EXERCISES: ContentLocale["exercises"] = {
 		],
 		"mistakes": [
 			"Un peso troppo pesante e inclinato all'indietro.",
-			"I gomiti cadono: si trasforma in una fila."
+			"Abbassare i gomiti fino a trasformare il movimento in un rematore."
 		]
 	},
 	"back-squat": {
@@ -1887,7 +1887,7 @@ export const EXERCISES: ContentLocale["exercises"] = {
 	},
 	"t-bar-row": {
 		"name": "Rematore T-bar",
-		"about": "Una fila piegata con una barra ancorata a un'estremità. Carica la parte centrale e la larghezza della parte posteriore.",
+		"about": "Rematore a busto inclinato con un bilanciere ancorato a un’estremità. Allena la parte centrale della schiena e i dorsali.",
 		"how": [
 			"Mettiti a cavalcioni della barra, piegati in avanti con la schiena piatta, le ginocchia leggermente piegate.",
 			"Tirare la maniglia allo stomaco, gomiti lungo il corpo.",
@@ -2765,7 +2765,7 @@ export const EXERCISES: ContentLocale["exercises"] = {
 		"mistakes": [
 			"Alzando le spalle alle orecchie.",
 			"Oscillare il movimento.",
-			"Piegare i gomiti e tirare come in fila."
+			"Piegare i gomiti e tirare come in un rematore."
 		]
 	},
 	"box-squat": {

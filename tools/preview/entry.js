@@ -234,6 +234,19 @@ function previewPlugin() {
 
 // Otevřít skutečné modály ze šablony. Kontext musí dodat LibraryModal stejně jako v Obsidianu.
 async function checkLibraryModal(target) {
+	const expected = seedExercises(lang).find((exercise) => exercise.name === "Leg press");
+	const original = seedExercises("en").find((exercise) => exercise.name === "Leg press");
+	entries.find((entry) => entry.note.forma === "exercise" && entry.note.name === original.name).note = original;
+	function checkDetail(library) {
+		const detail = library.querySelector(".bf-exercise");
+		const lists = [...detail.querySelectorAll("section > ol, section > ul")];
+		const sameLines = (list, field) => JSON.stringify([...list.children].map((li) => li.textContent.trim())) ===
+			JSON.stringify(expected[field].split("\n").map((line) => line.replace(/^- /, "")));
+		if (!sameLines(lists[0], "technique") || !sameLines(lists[1], "mistakes")) throw new Error("Wrong exercise instructions: " + lang);
+		if (!detail.textContent.includes(expected.description)) throw new Error("Wrong description language: " + lang);
+		const meta = detail.querySelector(".bf-exercise-meta").textContent;
+		if (!meta.includes("Legpress") || meta.includes("Nožní lis") !== (lang === "cs")) throw new Error("Wrong exercise aliases: " + lang);
+	}
 	add("Forma/Full body.md", {
 		forma: "template", schema: 1, name: "Full body", sport: "strength",
 		blocks: [{ type: "sets", exercise: "[[Leg press]]", sets: 2, reps: 8, kg: 20 }],
@@ -257,10 +270,16 @@ async function checkLibraryModal(target) {
 		if (heading?.textContent.trim() !== "Leg press" || !heading.getBoundingClientRect().height) throw new Error("Missing Leg press detail");
 		const technique = { en: "Technique", cs: "Provedení", it: "Tecnica" };
 		if (library.querySelector("h4")?.textContent !== technique[lang] || !library.querySelector("ol li")) throw new Error("Missing technique: " + lang);
+		checkDetail(library);
 		if (!library.querySelector(".bf-exercise-muscles dd")?.textContent.trim()) throw new Error("Missing muscles");
 		if (!!library.querySelector(".bf-research") !== enabled) throw new Error("Research visibility");
 
 		library.querySelector(".bf-link-button").click();
+		await tick();
+		[...target.querySelectorAll(".bf-library-item")].find((item) => item.textContent.includes("Leg press")).click();
+		await tick();
+		checkDetail(target.querySelector(".bf-library"));
+		target.querySelector(".bf-library .bf-link-button").click();
 		await tick();
 		const other = [...target.querySelectorAll(".bf-library-item")].find((item) => !item.textContent.includes("Leg press"));
 		if (!other) throw new Error("Missing alternative exercise in the list");
